@@ -20,7 +20,7 @@ public init()
 
 ## init(with:)
 
-Initialzes a `DKEnrichedAir` object with a `DiveKit` object.
+Initializes a `DKEnrichedAir` object with a `DiveKit` object.
 
 ``` swift
 public convenience init(with diveKit: DiveKit)
@@ -72,13 +72,13 @@ public convenience init(measurementUnit: DiveKit.MeasurementUnit)
 
 ## maximumOperatingDepth(fractionOxygen:gas:accuracy:)
 
-Calculates the maximum operating depth of a specified gas and maximum partial presure of oxygen.
+Calculates the maximum operating depth of a specified gas and maximum partial pressure of oxygen.
 
 ``` swift
 public func maximumOperatingDepth(fractionOxygen: Double, gas: DKGas, accuracy: Int = 0) -> Double
 ```
 
-  - parameter fractionOxygen: Double representing the maximum partial presure of oxygen.
+  - parameter fractionOxygen: Double representing the maximum partial pressure of oxygen.
 
 <!-- end list -->
 
@@ -86,15 +86,15 @@ public func maximumOperatingDepth(fractionOxygen: Double, gas: DKGas, accuracy: 
 
 <!-- end list -->
 
-  - parameter accuracy: Integer representing the dersired number of decimal place to return.
+  - parameter accuracy: Integer representing the desired number of decimal places to return.
 
 #### Definition
 
-The maximum operating depth (MOD) of a breathing gas is the depth below which the partial pressure of oxygen of the gas mix exceeds an acceptable limit. This limit is based on risk of central nervous system oxygen toxicity, and is somewhat arbitrary, and varies depending on the diver training agency or Code of Practice, the level of underwater exertion planned and the planned duration of the dive, but is normally in the range of 1.2 to 1.6 bar.
+The maximum operating depth (MOD) of breathing gas is the depth below which the partial pressure of oxygen of the gas mix exceeds an acceptable limit. This limit is based on the risk of central nervous system oxygen toxicity, and is somewhat arbitrary, and varies depending on the diver training agency or Code of Practice, the level of underwater exertion planned and the planned duration of the dive, but is normally in the range of 1.2 to 1.6 bar.
 
 #### Example
 
-``` 
+``` swift 
 // Calculate MOD for EANx32 with imperial units in saltwater
 let diveKit = DiveKit.init()
 let enrichedAir = DKEnrichedAir.init(with: diveKit)
@@ -111,7 +111,7 @@ Double representing the maximum operating depth for specified gas and maximum pa
 
 ## equivalentAirDepth(depth:gas:accuracy:)
 
-Calculates the equivalent air depth of a specified gas and maximum partial presure of oxygen.
+Calculates the equivalent air depth of a specified gas and maximum partial pressure of oxygen.
 
 ``` swift
 public func equivalentAirDepth(depth: Double, gas: DKGas, accuracy: Int = 0) -> Double
@@ -125,7 +125,7 @@ public func equivalentAirDepth(depth: Double, gas: DKGas, accuracy: Int = 0) -> 
 
 <!-- end list -->
 
-  - parameter accuracy: Integer representing the dersired number of decimal place to return.
+  - parameter accuracy: Integer representing the desired number of decimal places to return.
 
 #### Definition
 
@@ -133,7 +133,7 @@ Equivalent air depth (EAD) is a way of approximating the decompression requireme
 
 #### Example
 
-``` 
+``` swift
 // Calculate EAD for EANx36 with imperial units in saltwater
 let diveKit = DiveKit.init()
 let enrichedAir = DKEnrichedAir.init(with: diveKit)
@@ -150,7 +150,7 @@ Double representing the equivalent air depth for specified gas and depth.
 
 ## bestBlend(for:fractionOxygen:)
 
-Calculates the best blend of nitrox, EANx, for a given fraction of oxygen and a given depth.
+Calculates the best blend of nitrox, EANx, for a given fraction of oxygen and given depth.
 
 ``` swift
 public func bestBlend(for depth: Double, fractionOxygen: Double) throws -> DKGas
@@ -160,7 +160,7 @@ public func bestBlend(for depth: Double, fractionOxygen: Double) throws -> DKGas
 
 <!-- end list -->
 
-  - parameter fractionOxygen: Double prepresenting the fraction of oxygen.
+  - parameter fractionOxygen: Double representing the fraction of oxygen.
 
 #### Definition
 
@@ -168,7 +168,7 @@ The "best blend" for the dive provides the maximum no-decompression time compati
 
 #### Example
 
-``` 
+``` swift
 let enrichedAir = DKEnrichedAir.init()
 do {
 let blend = try enrichedAir.bestBlend(for: 1.4, to: 100)
@@ -205,7 +205,7 @@ public func exceedsMaximumOperatingDepth(with gas: DKGas, fractionOxygen: Double
 
 #### Example
 
-``` 
+``` swift
 let enrichedAir = DKEnrichedAir.init()
 let gas = DKGas.enrichedAir(percentage: 36)
 let exceedsMOD = enrichedAir.exceedsMaximumOperatingDepth(with: gas, fractionOxygen: 1.4, depth: 130)
@@ -216,4 +216,4 @@ print(exceedsMOD) // true
 
 ### Returns
 
-Boolean detemining if depth exceeds maximum operating depth for specified `DKGas`.
+Boolean determining if depth exceeds maximum operating depth for specified `DKGas`.
